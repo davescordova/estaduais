@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estaduais 2027 · Football Forecasts</title>
+<meta name="description" content="Chances de título, mata-mata e rebaixamento nos campeonatos estaduais de 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16181d; --muted:#4a4f57; --soft:#5b616a; --line:#e3e7e4; --bg:#f6f7f5; --accent:#0b6b45; --red:#b42318; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  a { color: var(--accent); } a:hover { color: #084d32; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 40px 24px 48px; display: flex; flex-direction: column; gap: 28px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .kicker { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1, h2 { font-family: 'Space Grotesk', Inter, sans-serif; margin: 0; }
+  h1 { font-size: 44px; line-height: 1.05; }
+  h2 { font-size: 30px; }
+  .lead { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 640px; }
+  label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  select { font: inherit; font-size: 15px; padding: 10px 14px; min-height: 44px; min-width: 260px; border: 1px solid #c9cfcb; border-radius: 10px; background: #fff; color: var(--ink); }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+  .map { flex: 1 1 380px; min-width: 0; padding: 20px; }
+  .map svg { width: 100%; height: auto; display: block; }
+  .uf { fill: #d5ddd8; cursor: pointer; transition: fill .15s; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
+  .uf:hover { fill: #b9d8c8; }
+  .uf.sp { fill: #a9bfe8; }
+  .uf.sel, .uf.sel:hover { fill: var(--accent); }
+  .uf:focus { outline: none; stroke: var(--ink); stroke-width: 2; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .panel { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .sub { font-size: 14px; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .stat { padding: 14px 16px; border-radius: 12px; }
+  .stat p { margin: 0; }
+  .stat .t { margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; }
+  .stat .v { font-size: 18px; font-weight: 700; }
+  .stat .n { margin-top: 2px; font-size: 14px; color: var(--muted); }
+  .stat .n.good { color: var(--accent); font-weight: 600; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 600px; }
+  thead tr { border-bottom: 1px solid var(--line); color: var(--soft); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  th, td { padding: 10px; text-align: right; }
+  th:first-child, tbody th { text-align: left; padding-left: 16px; }
+  thead th { font-weight: 600; padding-top: 12px; padding-bottom: 12px; }
+  tbody tr { border-bottom: 1px solid #eef1ef; }
+  tbody th { font-weight: 600; white-space: nowrap; }
+  td.muted { color: var(--muted); }
+  td.hot { color: var(--red); font-weight: 700; }
+  .barcell { text-align: left; padding-right: 16px; width: 150px; }
+  .bar { display: flex; align-items: center; gap: 8px; }
+  .track { flex: 1; height: 8px; border-radius: 4px; background: #eef1ef; overflow: hidden; }
+  .fill { height: 100%; background: var(--accent); border-radius: 4px; }
+  .bar b { min-width: 46px; text-align: right; }
+  .note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--soft); }
+  .sp { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .btn { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  .btn:hover { color: #fff; background: #084d32; }
+  footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--soft); }
+  footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { h1 { font-size: 34px; } .stats { grid-template-columns: 1fr; } select { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p class="kicker">Football Forecasts</p>
+      <h1>Estaduais 2027</h1>
+      <p class="lead">Chances de título, mata-mata e rebaixamento nos campeonatos estaduais. Clique num estado no mapa ou escolha na lista.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label for="pick">Campeonato</label>
+      <select id="pick"></select>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card map">
+      <svg id="map" viewBox="0 0 600 583" role="group" aria-label="Mapa do Brasil por estado"></svg>
+      <div class="legend">
+        <span><i class="sw" style="background:#0b6b45"></i>Selecionado</span>
+        <span><i class="sw" style="background:#a9bfe8"></i>São Paulo: página do Paulistão</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p id="loading" class="note">Carregando previsões…</p>
+
+      <div id="sp" class="card sp" hidden>
+        <h2>Paulistão 2027</h2>
+        <p class="lead">O Paulistão tem página própria, atualizada todo dia com os resultados.</p>
+        <a id="sp-link" class="btn" href="#">Abrir previsão do Paulistão</a>
+      </div>
+
+      <div id="league" hidden style="display:flex;flex-direction:column;gap:16px">
+        <div class="head">
+          <h2 id="l-name"></h2>
+          <span id="l-state" class="sub"></span>
+        </div>
+        <div class="stats">
+          <div class="card stat"><p class="t">Favorito</p><p class="v" id="s-fav"></p><p class="n good" id="s-fav-pct"></p></div>
+          <div class="card stat"><p class="t">Teste em 2026</p><p class="v" id="s-ll"></p><p class="n" id="s-ll-note"></p></div>
+          <div class="card stat"><p class="t">Peso do histórico</p><p class="v" id="s-shrink"></p><p class="n" id="s-verdict"></p></div>
+        </div>
+        <div class="card table">
+          <table>
+            <thead><tr id="t-head"></tr></thead>
+            <tbody id="t-body"></tbody>
+          </table>
+        </div>
+        <p class="note" id="l-status"></p>
+        <p class="note" id="l-format"></p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>Modelo bayesiano de Poisson com histórico de 2020 a 2026 · atualizado em <span id="updated">—</span> · <a href="probabilities.csv">CSV</a></span>
+    <nav><a href="https://davescordova.github.io/brasileirao/">Brasileirão 2027</a><a href="https://davescordova.github.io/paulistao/">Paulistão 2027</a><a href="https://github.com/davescordova/estaduais">Código</a></nav>
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const pct = (x) => x.toFixed(1).replace('.', ',') + '%';
+const num = (x, d) => x.toFixed(d).replace('.', ',');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let data = null;
+
+function initialUf() {
+  const h = location.hash.replace('#', '').toUpperCase();
+  return data.states[h] ? h : 'MT';
+}
+
+function draw(uf) {
+  const s = data.states[uf];
+  history.replaceState(null, '', '#' + uf.toLowerCase());
+  $('pick').value = uf;
+  document.querySelectorAll('.uf').forEach((p) => p.classList.toggle('sel', p.dataset.uf === uf));
+  $('loading').hidden = true;
+  $('sp').hidden = !s.link;
+  $('league').hidden = !!s.link;
+  if (s.link) { $('sp-link').href = s.link; return; }
+
+  const rows = s.rows;
+  const sameKnock = rows.every((r) => Math.abs(r[2] - r[3]) < 0.01);
+  const cols = [[2, 'Mata-mata'], [3, 'Semifinal'], [4, 'Final'], [6, 'Rebaix.']].filter((c) => !(sameKnock && c[0] === 3));
+  const maxChamp = Math.max(...rows.map((r) => r[5])) || 1;
+  const fav = rows[0];
+
+  $('l-name').textContent = s.league;
+  $('l-state').textContent = s.state + ' · ' + data.season;
+  $('s-fav').textContent = fav[0];
+  $('s-fav-pct').textContent = pct(fav[5]) + ' de título';
+  $('s-ll').textContent = num(s.ll_chain, 3);
+  $('s-ll-note').textContent = 'log-loss com histórico · ' + num(s.ll_base, 3) + ' do zero';
+  $('s-shrink').textContent = 'shrink ' + num(s.shrink, 1);
+  $('s-verdict').textContent = s.ll_chain < s.ll_base ? 'o histórico melhorou a previsão' : 'partir do zero foi melhor';
+
+  $('t-head').innerHTML = '<th scope="col">Time</th><th scope="col">Pts esp.</th>'
+    + cols.map((c) => '<th scope="col">' + c[1] + '</th>').join('')
+    + '<th scope="col" class="barcell">Título</th>';
+  $('t-body').innerHTML = rows.map((r) =>
+    '<tr><th scope="row">' + esc(r[0]) + '</th><td class="muted">' + num(r[1], 1) + '</td>'
+    + cols.map((c) => '<td' + (c[0] === 6 && r[6] >= 25 ? ' class="hot"' : '') + '>' + pct(r[c[0]]) + '</td>').join('')
+    + '<td class="barcell"><div class="bar"><div class="track"><div class="fill" style="width:' + (r[5] / maxChamp * 100).toFixed(1)
+    + '%"></div></div><b>' + pct(r[5]) + '</b></div></td></tr>').join('');
+
+  $('l-status').textContent = (s.played === 0
+    ? 'Pré-temporada: força inicial a partir das edições de 2020 a 2026.'
+    : 'Com base nos ' + s.played + ' jogos de ' + data.season + ' já disputados.')
+    + ' Clubes: ' + s.teams_source + '. ' + (s.fixture ? 'Tabela da primeira fase conhecida.' : 'Tabela ainda não publicada: confrontos sorteados em cada simulação.')
+    + ' 20 mil simulações. Rebaixamento em vermelho a partir de 25%.';
+  $('l-format').textContent = 'Formato: ' + s.format;
+}
+
+fetch('estaduais.json').then((r) => r.json()).then((d) => {
+  data = d;
+  $('updated').textContent = d.updated;
+  const list = Object.values(d.states).sort((a, b) => a.state.localeCompare(b.state, 'pt-BR'));
+  $('pick').innerHTML = list.map((s) => '<option value="' + s.uf + '">' + esc(s.state + ' · ' + s.league) + '</option>').join('');
+  const svg = $('map');
+  list.forEach((s) => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', s.d);
+    p.setAttribute('class', 'uf' + (s.link ? ' sp' : ''));
+    p.setAttribute('tabindex', '0');
+    p.setAttribute('role', 'button');
+    p.setAttribute('aria-label', s.state + ', ' + s.league);
+    p.dataset.uf = s.uf;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    t.textContent = s.state + ' · ' + s.league;
+    p.appendChild(t);
+    p.addEventListener('click', () => draw(s.uf));
+    p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); draw(s.uf); } });
+    svg.appendChild(p);
+  });
+  $('pick').addEventListener('change', (e) => draw(e.target.value));
+  draw(initialUf());
+});
+</script>
+</body>
+</html>

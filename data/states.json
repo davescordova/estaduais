@@ -1,0 +1,572 @@
+{
+ "acreano": {
+  "uf": "AC",
+  "league": "Acreano",
+  "shrink": 0.3,
+  "n_relegated": 1,
+  "stayed_2027": [
+   "Galvez",
+   "Humaita",
+   "Independencia",
+   "Rio Branco",
+   "Santa Cruz AC",
+   "Senador Guiomard",
+   "Vasco da Gama AC"
+  ],
+  "n_promoted": 1,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.0381,
+   "baseline": 1.0495
+  }
+ },
+ "alagoano": {
+  "uf": "AL",
+  "league": "Alagoano",
+  "shrink": 0.9,
+  "n_relegated": 1,
+  "stayed_2027": [
+   "ASA",
+   "CRB",
+   "CSA",
+   "Coruripe",
+   "Cruzeiro Arapiraca",
+   "Murici AL",
+   "SC Penedense"
+  ],
+  "n_promoted": 1,
+  "espn": null,
+  "backtest_2026": {
+   "history": 0.9084,
+   "baseline": 1.1234
+  }
+ },
+ "amapaense": {
+  "uf": "AP",
+  "league": "Amapaense",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Independente AP",
+   "Oratorio",
+   "Santos AP",
+   "Sao Jose",
+   "Trem",
+   "Ypiranga AP"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.0912,
+   "baseline": 1.0996
+  }
+ },
+ "amazonense": {
+  "uf": "AM",
+  "league": "Amazonense",
+  "shrink": 0.9,
+  "n_relegated": 1,
+  "stayed_2027": [
+   "Amazonas",
+   "Itacoatiara",
+   "Manauara",
+   "Manaus",
+   "Nacional-AM",
+   "Parintins",
+   "Princesa do Solimoes"
+  ],
+  "n_promoted": 1,
+  "espn": null,
+  "backtest_2026": {
+   "history": 0.9848,
+   "baseline": 1.0355
+  }
+ },
+ "baiano": {
+  "uf": "BA",
+  "league": "Baiano",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Bahia",
+   "Feira Forte Club",
+   "Galicia",
+   "Jacuipense",
+   "Jequie",
+   "Juazeirense",
+   "Porto-BA",
+   "Vitoria"
+  ],
+  "n_promoted": 2,
+  "espn": "bra.camp.baiano",
+  "backtest_2026": {
+   "history": 1.0002,
+   "baseline": 1.1518
+  }
+ },
+ "brasiliense": {
+  "uf": "DF",
+  "league": "Brasiliense",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Brasiliense",
+   "Capital",
+   "Ceilandia",
+   "Gama",
+   "Paranoa",
+   "Real Brasilia",
+   "Samambaia",
+   "Sobradinho"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 0.8935,
+   "baseline": 0.9198
+  }
+ },
+ "capixaba": {
+  "uf": "ES",
+  "league": "Capixaba",
+  "shrink": 0.5,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Desportiva Ferroviaria",
+   "Forte",
+   "Porto Vitoria",
+   "Real Noroeste",
+   "Rio Branco ES",
+   "Serra",
+   "Vilavelhense",
+   "Vitoria ES"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.1159,
+   "baseline": 1.1905
+  }
+ },
+ "carioca": {
+  "uf": "RJ",
+  "league": "Carioca",
+  "shrink": 0.5,
+  "n_relegated": 1,
+  "stayed_2027": [
+   "Bangu",
+   "Boavista",
+   "Botafogo RJ",
+   "Flamengo",
+   "Fluminense",
+   "Madureira",
+   "Nova Iguacu",
+   "Portuguesa RJ",
+   "Sampaio Correa FE",
+   "Vasco",
+   "Volta Redonda"
+  ],
+  "n_promoted": 1,
+  "espn": "bra.camp.carioca",
+  "backtest_2026": {
+   "history": 1.0532,
+   "baseline": 1.1447
+  }
+ },
+ "catarinense": {
+  "uf": "SC",
+  "league": "Catarinense",
+  "shrink": 0.3,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Avai",
+   "Barra FC",
+   "Brusque",
+   "Camboriu",
+   "Carlos Renaux",
+   "Chapecoense-SC",
+   "Criciuma",
+   "Figueirense",
+   "Marcilio Dias",
+   "Santa Catarina"
+  ],
+  "n_promoted": 2,
+  "espn": "bra.camp.catarinense",
+  "backtest_2026": {
+   "history": 1.0503,
+   "baseline": 1.1446
+  }
+ },
+ "cearense": {
+  "uf": "CE",
+  "league": "Cearense",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Ceara",
+   "Ferroviario",
+   "Floresta EC",
+   "Fortaleza",
+   "Horizonte",
+   "Iguatu",
+   "Maranguape",
+   "Quixada"
+  ],
+  "n_promoted": 2,
+  "espn": "bra.camp.cearense",
+  "backtest_2026": {
+   "history": 0.9391,
+   "baseline": 0.9567
+  }
+ },
+ "gaucho": {
+  "uf": "RS",
+  "league": "Gaúcho",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Avenida",
+   "EC Sao Jose",
+   "Gremio",
+   "Guarany de Bage",
+   "Inter Santa Maria",
+   "Internacional",
+   "Juventude",
+   "Monsoon",
+   "SER Caxias",
+   "Ypiranga FC"
+  ],
+  "n_promoted": 2,
+  "espn": "bra.camp.gaucho",
+  "backtest_2026": {
+   "history": 1.0165,
+   "baseline": 1.1494
+  }
+ },
+ "goiano": {
+  "uf": "GO",
+  "league": "Goiano",
+  "shrink": 0.5,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Agro",
+   "Anapolina",
+   "Anapolis",
+   "Aparecidense",
+   "Atletico-GO",
+   "CRAC",
+   "Goias",
+   "Goiatuba",
+   "Jataiense",
+   "Vila Nova"
+  ],
+  "n_promoted": 2,
+  "espn": "bra.camp.goiano",
+  "backtest_2026": {
+   "history": 1.0122,
+   "baseline": 1.0148
+  }
+ },
+ "maranhense": {
+  "uf": "MA",
+  "league": "Maranhense",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Iape",
+   "Luminense",
+   "Maranhao",
+   "Moto Club",
+   "Sampaio Correa",
+   "Tuntum"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.052,
+   "baseline": 1.1361
+  }
+ },
+ "matogrossense": {
+  "uf": "MT",
+  "league": "Mato-Grossense",
+  "shrink": 0.7,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Chapada",
+   "Cuiaba",
+   "Luverdense",
+   "Mixto",
+   "Nova Mutum",
+   "Operario VG",
+   "Sport Sinop",
+   "Uniao Rondonopolis"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.1534,
+   "baseline": 1.3208
+  }
+ },
+ "mineiro": {
+  "uf": "MG",
+  "league": "Mineiro",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "America MG",
+   "Atletico-MG",
+   "Betim",
+   "Cruzeiro",
+   "Democrata GV",
+   "North Esporte Clube",
+   "Pouso Alegre",
+   "Tombense",
+   "URT",
+   "Uberlandia"
+  ],
+  "n_promoted": 2,
+  "espn": "bra.camp.mineiro",
+  "backtest_2026": {
+   "history": 1.1282,
+   "baseline": 1.2553
+  }
+ },
+ "paraense": {
+  "uf": "PA",
+  "league": "Paraense",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Aguia De Maraba",
+   "Amazonia IFC",
+   "Cameta",
+   "Capitao Poco",
+   "Castanhal",
+   "Paysandu",
+   "Remo",
+   "Santa Rosa",
+   "Sao Raimundo PA",
+   "Tuna Luso"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.0574,
+   "baseline": 1.2588
+  }
+ },
+ "paraibano": {
+  "uf": "PB",
+  "league": "Paraibano",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Atl. Cajazeirense",
+   "Botafogo PB",
+   "Campinense",
+   "EC de Patos",
+   "Nacional de Patos",
+   "Serra Branca",
+   "Sousa",
+   "Treze"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.0912,
+   "baseline": 1.221
+  }
+ },
+ "paranaense": {
+  "uf": "PR",
+  "league": "Paranaense",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Athletico-PR",
+   "Azuriz",
+   "Cascavel",
+   "Cianorte",
+   "Coritiba",
+   "Foz do Iguacu",
+   "Londrina",
+   "Maringa FC",
+   "Operario",
+   "Sao Joseense"
+  ],
+  "n_promoted": 2,
+  "espn": "bra.camp.paranaense",
+  "backtest_2026": {
+   "history": 1.0575,
+   "baseline": 1.137
+  }
+ },
+ "pernambucano": {
+  "uf": "PE",
+  "league": "Pernambucano",
+  "shrink": 0.5,
+  "n_relegated": 1,
+  "stayed_2027": [
+   "Academica Vitoria",
+   "Decisao",
+   "Maguary",
+   "Nautico",
+   "Retro",
+   "Santa Cruz",
+   "Sport Recife"
+  ],
+  "n_promoted": 1,
+  "espn": "bra.camp.pernambucano",
+  "backtest_2026": {
+   "history": 0.9693,
+   "baseline": 1.1018
+  }
+ },
+ "piauiense": {
+  "uf": "PI",
+  "league": "Piauiense",
+  "shrink": 0.3,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "AE Altos",
+   "Atletico-PI",
+   "Fluminense-PI",
+   "Oeirense",
+   "Piaui",
+   "TEC"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.058,
+   "baseline": 1.1009
+  }
+ },
+ "potiguar": {
+  "uf": "RN",
+  "league": "Potiguar",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "ABC",
+   "America-RN",
+   "Laguna RN",
+   "Potiguar de Mossoró",
+   "QFC",
+   "Santa Cruz de Natal"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 0.9366,
+   "baseline": 1.0282
+  }
+ },
+ "rondoniense": {
+  "uf": "RO",
+  "league": "Rondoniense",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Barcelona RO",
+   "Guapore",
+   "Ji-Parana",
+   "Porto Velho",
+   "Rondoniense"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 0.9699,
+   "baseline": 0.9032
+  }
+ },
+ "roraimense": {
+  "uf": "RR",
+  "league": "Roraimense",
+  "shrink": 0.7,
+  "n_relegated": 1,
+  "stayed_2027": [
+   "Bare",
+   "GAS",
+   "Monte Roraima",
+   "Nautico FC",
+   "Progresso",
+   "Rio Negro",
+   "River-RR",
+   "Sao Raimundo RR"
+  ],
+  "n_promoted": 1,
+  "espn": null,
+  "backtest_2026": {
+   "history": 0.7624,
+   "baseline": 0.8684
+  }
+ },
+ "sergipano": {
+  "uf": "SE",
+  "league": "Sergipano",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "America SE",
+   "Atletico Gloriense",
+   "Confianca",
+   "Falcon",
+   "Guarany SE",
+   "Itabaiana",
+   "Lagarto",
+   "Sergipe"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.0083,
+   "baseline": 1.067
+  }
+ },
+ "sul-matogrossense": {
+  "uf": "MS",
+  "league": "Sul-Mato-Grossense",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Bataguassu",
+   "CR Aquidauana",
+   "Corumbaense",
+   "Dourados",
+   "Ivinhema",
+   "Naviraiense",
+   "Operario MS",
+   "Pantanal"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 1.1183,
+   "baseline": 1.1369
+  }
+ },
+ "tocantinense": {
+  "uf": "TO",
+  "league": "Tocantinense",
+  "shrink": 0.9,
+  "n_relegated": 2,
+  "stayed_2027": [
+   "Araguaina",
+   "Bela Vista",
+   "Capital FC",
+   "Gurupi",
+   "Tocantinopolis",
+   "Uniao Carmolandense"
+  ],
+  "n_promoted": 2,
+  "espn": null,
+  "backtest_2026": {
+   "history": 0.9688,
+   "baseline": 1.1651
+  }
+ }
+}
