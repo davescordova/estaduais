@@ -1,5 +1,6 @@
-"""Format of each state championship, read from the 2026 edition on Soccerway
-(first-phase table and who met whom in the knockout). 2027 assumed equal."""
+"""Format of each state championship. Read from the 2026 edition on Soccerway
+(first-phase table and who met whom in the knockout); the states whose 2027
+regulation changed were updated from the federations (December 2026)."""
 
 S4 = [{"name": "semifinal", "legs": 2, "ties": [(1, 4), (2, 3)]}]
 S4_1 = [{"name": "semifinal", "legs": 1, "ties": [(1, 4), (2, 3)]}]
@@ -10,6 +11,8 @@ SF_W1 = [{"name": "semifinal", "legs": 1, "ties": [("W0", "W1"), ("W2", "W3")]}]
 Q6_1 = [{"name": "quarterfinal", "legs": 1, "ties": [(3, 6), (4, 5)]}]
 Q6_2 = [{"name": "quarterfinal", "legs": 2, "ties": [(3, 6), (4, 5)]}]
 SF_BYE2 = [{"name": "semifinal", "legs": 2, "ties": [(1, "W1"), (2, "W0")]}]
+# Two groups ranked apart, order interleaved: 1=A1, 2=B1, 3=A2, 4=B2, ..., 7=A4, 8=B4
+Q8_CROSS_2 = [{"name": "quarterfinal", "legs": 2, "ties": [(1, 8), (4, 5), (2, 7), (3, 6)]}]
 
 
 def final(legs):
@@ -38,11 +41,11 @@ SPECS = {
                          "adversários sorteados), classificação geral; quartas em jogo único, semifinais e final "
                          "em dois jogos; o último cai."),
     "catarinense": dict(name="Campeonato Catarinense", first=("partial", 6), ko=Q8_2 + SF_W2 + final(2),
-                        text="12 clubes, 6 jogos por clube na primeira fase (aqui: adversários sorteados); quartas, "
-                             "semifinais e final em dois jogos."),
+                        text="10 clubes em 2027 (três caíram em 2026). Regulamento de 2027 não confirmado; aqui: 6 "
+                             "jogos por clube na primeira fase, quartas, semifinais e final em dois jogos."),
     "cearense": dict(name="Campeonato Cearense", first=("single", None), ko=S4 + final(2),
-                     text="Aproximação: em 2026 houve uma primeira fase de 4 jogos e depois grupo do título e grupo "
-                          "do rebaixamento. Aqui: turno único com 10 clubes, semifinais e final em dois jogos."),
+                     text="Novo em 2027: 10 clubes em turno único (9 rodadas); os 4 primeiros vão às semifinais "
+                          "(1º×4º, 2º×3º), semifinais e final em dois jogos; os 2 últimos caem."),
     "gaucho": dict(name="Campeonato Gaúcho", first=("partial", 6), ko=Q8_1 + SF_W2 + final(2),
                    text="12 clubes, 6 jogos por clube na primeira fase (aqui: adversários sorteados); quartas em "
                         "jogo único, semifinais e final em dois jogos."),
@@ -50,25 +53,27 @@ SPECS = {
                    text="12 clubes, 8 jogos por clube na primeira fase (aqui: adversários sorteados); quartas, "
                         "semifinais e final em dois jogos."),
     "maranhense": dict(name="Campeonato Maranhense", first=("single", None), ko=S4 + final(2),
-                       text="8 clubes em turno único; semifinais e final em dois jogos."),
+                       text="8 clubes em turno único (28 jogos); semifinais e final em dois jogos; só o último cai."),
     "matogrossense": dict(name="Campeonato Mato-Grossense", first=("single", None), ko=Q6_1 + SF_BYE2 + final(2),
                           text="10 clubes em turno único; 1º e 2º vão direto à semifinal; quartas em jogo único "
                                "(3º×6º, 4º×5º); semifinais (1º × vencedor de 4º×5º, 2º × vencedor de 3º×6º) e "
                                "final em dois jogos."),
-    "mineiro": dict(name="Campeonato Mineiro", first=("partial", 8), ko=S4 + final(1),
-                    text="12 clubes, 8 jogos por clube na primeira fase (aqui: adversários sorteados); semifinais "
-                         "em dois jogos e final em jogo único."),
+    "mineiro": dict(name="Campeonato Mineiro", first=("cross", None), ko=Q8_CROSS_2 + SF_W2 + final(2),
+                    text="Novo em 2027: dois grupos de 6, cada clube enfrenta os 6 do outro grupo; os 4 primeiros "
+                         "de cada grupo vão às quartas (A1×B4, B2×A3, B1×A4, A2×B3); mata-mata todo em dois jogos; "
+                         "o último de cada grupo cai."),
     "paraense": dict(name="Campeonato Paraense", first=("partial", 6), ko=Q8_1 + SF_W1 + final(2),
                      text="12 clubes, 6 jogos por clube na primeira fase (aqui: adversários sorteados); quartas e "
                           "semifinais em jogo único, final em dois jogos."),
-    "paraibano": dict(name="Campeonato Paraibano", first=("single", None), ko=S4 + final(2),
-                      text="10 clubes em turno único; semifinais e final em dois jogos."),
+    "paraibano": dict(name="Campeonato Paraibano", first=("single", None), ko=S4 + final(1),
+                      text="10 clubes em turno único (9 rodadas); semifinais em dois jogos (1º×4º, 2º×3º) e, "
+                           "novidade de 2027, final em jogo único; os 2 últimos caem."),
     "paranaense": dict(name="Campeonato Paranaense", first=("partial", 6), ko=Q8_2 + SF_W2 + final(2),
                        text="12 clubes, 6 jogos por clube na primeira fase (aqui: adversários sorteados); quartas, "
                             "semifinais e final em dois jogos."),
     "pernambucano": dict(name="Campeonato Pernambucano", first=("single", None), ko=Q6_2 + SF_BYE2 + final(2),
-                         text="8 clubes em turno único; 1º e 2º direto à semifinal; quartas (3º×6º, 4º×5º), "
-                              "semifinais e final em dois jogos."),
+                         text="Novo em 2027 (unificado): 10 clubes em turno único; 1º e 2º direto à semifinal; "
+                              "quartas (3º×6º, 4º×5º), semifinais e final em dois jogos."),
     "piauiense": dict(name="Campeonato Piauiense", first=("single", None), ko=S4 + final(2),
                       text="8 clubes em turno único; semifinais e final em dois jogos."),
     "potiguar": dict(name="Campeonato Potiguar", first=("single", None), ko=Q6_2 + SF_BYE2 + final(2),

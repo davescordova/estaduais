@@ -35,15 +35,16 @@ Above the table: the favourite, the 2026 backtest result for that state and the 
 1. **Which clubs play in 2027**: the script checks the clubs against the results table every day.
    - If `data/fixtures/<state>_2027.csv` exists, its clubs and fixture are used, and missing scores are filled in from ESPN.
    - Otherwise, if the state has an ESPN results table with 2027 matches, the clubs are read from it. When the whole first phase is listed, it becomes the fixture.
-   - Otherwise the 2026 clubs minus the relegated ones are used, plus placeholders for the promoted clubs (`Promovido 1`, `Promovido 2`).
+   - Otherwise the club list confirmed by the state federation (`teams_2027` in [`data/states.json`](data/states.json)) is used.
+   - Without it, the 2026 clubs minus the relegated ones, plus placeholders for the promoted clubs (`Promovido 1`, `Promovido 2`).
    
    The log lists the clubs that came in and went out, and any ESPN name it could not match to a past club (fix it in `ALIASES`).
-2. **Chained prior**: team strengths do not start from zero. The 2020–2026 editions (9,897 matches from Soccerway) were fitted in order, and each edition's posterior became the next edition's prior, multiplied by `shrink`. The strengths of every edition are saved in [`data/banks/`](data/banks), so the 2027 prior is rebuilt for whichever clubs the check above finds:
+2. **Chained prior**: team strengths do not start from zero. The 2020–2026 editions (9,917 matches from Soccerway) were fitted in order, and each edition's posterior became the next edition's prior, multiplied by `shrink`. The strengths of every edition are saved in [`data/banks/`](data/banks), so the 2027 prior is rebuilt for whichever clubs the check above finds:
    - clubs that stayed keep `shrink` × last edition's strength;
    - clubs back after some years reuse their old strength, weighted by `shrink ** editions away`, completed with the newcomer value;
    - clubs new to the period get the newcomer value: the average of the one-and-done clubs of the period, completed with last edition's weakest clubs when there are fewer than three.
 3. **Model**: Bayesian Poisson model with an attack and a defense strength per club plus a home-advantage term, fitted with NUTS (PyMC + NumPyro) on the 2027 matches played so far.
-4. **Simulation**: 20,000 Monte Carlo simulations of the first phase and the knockout of each state, in the format of the 2026 edition ([`formats.py`](formats.py)). Played first-phase results are kept. Better-placed club hosts the single match or the second leg; knockout draws go to penalties, 50/50.
+4. **Simulation**: 20,000 Monte Carlo simulations of the first phase and the knockout of each state, in the 2027 format ([`formats.py`](formats.py)): the 2026 edition, updated from the federations where the regulation changed (Mineiro, Cearense, Pernambucano, Maranhense, Paraibano, Catarinense). Played first-phase results are kept. Better-placed club hosts the single match or the second leg; knockout draws go to penalties, 50/50.
 5. **Output**: `site/estaduais.json`, the page, `site/probabilities.csv` and a dated snapshot in [`data/history/`](data/history).
 
 ## 🧪 Backtest
@@ -118,7 +119,7 @@ Then open `site/index.html` through a local server (`python -m http.server -d si
 ```
 ├── estaduais.py            # clubs check → prior → model → simulation → page data
 ├── estaduais_lib.py        # model, chained prior and simulation building blocks
-├── formats.py              # 2026 format of each championship
+├── formats.py              # 2027 format of each championship
 ├── web/index.html          # the page (map + table)
 ├── requirements.txt
 ├── data/states.json        # shrink, relegation places, 2027 clubs, ESPN table, backtest
@@ -131,7 +132,7 @@ Then open `site/index.html` through a local server (`python -m http.server -d si
 
 ## ⚠️ Limitations
 
-- Formats are those of 2026, read from Soccerway; a few were simplified (Amazonense, Cearense) and first phases played in groups use opponents drawn at random until the fixture is known.
+- Formats are those of 2026, read from Soccerway, updated in December 2026 from the federations; a few were simplified (Amazonense) and first phases played in groups use opponents drawn at random until the fixture is known.
 - Knockout results are simulated, not read: once the knockout starts, the probabilities still update with the strengths, but a tie already decided is not fixed.
 - ESPN does not cover every state championship, and its endpoint is unofficial. The tables tried are listed above; the log of each run says which ones answered. States without it update only from a fixture file with scores.
 - The probabilities are model estimates, not certainties.

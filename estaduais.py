@@ -62,6 +62,9 @@ ALIASES = {
 
 # Club names shown on the page (data uses Soccerway spelling, without accents).
 DISPLAY_NAMES = {
+    "Atletico Santa Rita": "Atlético Santa Rita", "Cruzeiro PB": "Cruzeiro-PB", "Barcelona de Ilheus": "Barcelona de Ilhéus",
+    "Galicia": "Galícia", "Paranavai": "Paranavaí", "Concordia": "Concórdia", "Maracana": "Maracanã",
+    "Villa Nova MG": "Villa Nova-MG", "Democrata SL": "Democrata-SL", "Atl. Cajazeirense": "Atlético-PB",
     "America MG": "América-MG", "America SE": "América-SE", "America-RN": "América-RN", "Anapolis": "Anápolis",
     "Araguaina": "Araguaína", "Atletico Gloriense": "Atlético Gloriense", "Atletico-GO": "Atlético-GO",
     "Atletico-MG": "Atlético-MG", "Atletico-PI": "Atlético-PI", "Avai": "Avaí", "Aguia De Maraba": "Águia de Marabá",
@@ -102,7 +105,7 @@ def normalize(text):
 # Which clubs play in 2027
 # --------------------------------------------------------------------------
 def known_clubs(bank, cfg):
-    clubs = set(cfg["stayed_2027"])
+    clubs = set(cfg["stayed_2027"]) | set(cfg.get("teams_2027", []))
     for season in bank["strengths"].values():
         clubs |= set(season)
     return sorted(clubs)
@@ -179,6 +182,8 @@ def first_phase_size(n_teams, kind, k):
         return n_teams * (n_teams - 1) // 2
     if kind == "double":
         return n_teams * (n_teams - 1)
+    if kind == "cross":
+        return (n_teams // 2) ** 2
     return n_teams * k // 2
 
 
@@ -188,7 +193,11 @@ def resolve_season(state, cfg, spec, bank):
     events, new_names = fetch_espn(cfg["espn"], clubs)
     fixture = load_fixture(state)
     kind, k = spec["first"]
-    default = sorted(cfg["stayed_2027"] + [f"Promovido {i + 1}" for i in range(cfg["n_promoted"])])
+    if "teams_2027" in cfg:
+        default, default_source = sorted(cfg["teams_2027"]), "lista de clubes da federação"
+    else:
+        default = sorted(cfg["stayed_2027"] + [f"Promovido {i + 1}" for i in range(cfg["n_promoted"])])
+        default_source = "clubes de 2026 menos os rebaixados, mais os promovidos"
 
     if fixture is not None:
         teams, source = L.season_teams(fixture), "tabela em data/fixtures"
@@ -205,7 +214,7 @@ def resolve_season(state, cfg, spec, bank):
         teams, source = sorted(set(first["home_team"]) | set(first["away_team"])), "tabela de resultados da ESPN"
         fixture = first.reset_index(drop=True) if len(events) >= n_first else None
     else:
-        teams, source = default, "clubes de 2026 menos os rebaixados, mais os promovidos"
+        teams, source = default, default_source
 
     if teams != default:
         entered = [t for t in teams if t not in default]
@@ -232,12 +241,36 @@ def prior_from_bank(bank, teams):
     return L.carry_over_prior(strengths, elite, bank["last_season"], last_draws, teams, bank["shrink"])
 
 
+def cross_schedule(sim, group_a, group_b):
+    """Every club of one group meets every club of the other once, home drawn at random."""
+    pairs = np.array([(a, b) for a in group_a for b in group_b])
+    flip = sim.rng.random((sim.n, len(pairs))) < 0.5
+    return np.where(flip, pairs[:, 1], pairs[:, 0]), np.where(flip, pairs[:, 0], pairs[:, 1])
+
+
+def cross_order(sim, tab, group_a, group_b):
+    """Each group ranked apart, then interleaved: A1, B1, A2, B2, ..."""
+    order_a, order_b = sim.rank(tab, group_a), sim.rank(tab, group_b)
+    return np.stack([order_a, order_b], axis=2).reshape(sim.n, -1)
+
+
+def groups_of(cfg, teams):
+    team_to_idx = {t: i for i, t in enumerate(teams)}
+    groups = cfg["groups_2027"]
+    return np.array([team_to_idx[t] for t in groups["A"]]), np.array([team_to_idx[t] for t in groups["B"]])
+
+
 def simulate(spec, cfg, teams, fixture, draws):
     kind, k = spec["first"]
     team_to_idx = {t: i for i, t in enumerate(teams)}
     sim = L.Sim(draws, N_SIMS)
     all_idx = np.arange(len(teams))
-    if fixture is None:
+    if kind == "cross":
+        group_a, group_b = groups_of(cfg, teams)
+    if fixture is None and kind == "cross":
+        home, away = cross_schedule(sim, group_a, group_b)
+        gh, ga = sim.goals(home, away)
+    elif fixture is None:
         home, away = sim.schedule(all_idx, kind, k)
         gh, ga = sim.goals(home, away)
     else:
@@ -249,7 +282,7 @@ def simulate(spec, cfg, teams, fixture, draws):
         gh = np.where(real_h >= 0, real_h, gh)
         ga = np.where(real_a >= 0, real_a, ga)
     tab = sim.table(home, away, gh, ga)
-    order = sim.rank(tab, all_idx)
+    order = cross_order(sim, tab, group_a, group_b) if kind == "cross" else sim.rank(tab, all_idx)
     reached, champion, _ = sim.bracket(order, spec["ko"])
     seeds = sorted({s for r in spec["ko"] for t in r["ties"] for s in t if isinstance(s, int)})
     probs = {
