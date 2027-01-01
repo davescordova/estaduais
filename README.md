@@ -33,12 +33,13 @@ Above the table: the favourite, the 2026 backtest result for that state and the 
 ## 🧠 How it works
 
 1. **Which clubs play in 2027**: the script checks the clubs against the results table every day.
-   - If `data/fixtures/<state>_2027.csv` exists, its clubs and fixture are used, and missing scores are filled in from ESPN.
-   - Otherwise, if the state has an ESPN results table with 2027 matches, the clubs are read from it. When the whole first phase is listed, it becomes the fixture.
+   - If `data/fixtures/<state>_2027.csv` exists, its clubs and fixture are used. Missing scores are filled in from ESPN (day by day: it answers 400 to a date range) and, as fallback, from the [placar.com.br](https://placar.com.br/tabelas/) table of the state, and written back to the file, so results build up day after day.
+   - The 2027 first-phase fixtures of 25 states were taken from [ogol](https://www.ogol.com.br/futebol/estaduais) on 1 January 2027 (Paraibano: only round 1 published).
+   - Otherwise, when ESPN or placar.com.br lists the whole first phase, it becomes the fixture.
    - Otherwise the club list confirmed by the state federation (`teams_2027` in [`data/states.json`](data/states.json)) is used.
    - Without it, the 2026 clubs minus the relegated ones, plus placeholders for the promoted clubs (`Promovido 1`, `Promovido 2`).
    
-   The log lists the clubs that came in and went out, and any ESPN name it could not match to a past club (fix it in `ALIASES`).
+   The log lists the clubs that came in and went out, and any ESPN or placar name it could not match to a past club (fix it in `ALIASES`).
 2. **Chained prior**: team strengths do not start from zero. The 2020–2026 editions (9,917 matches from Soccerway) were fitted in order, and each edition's posterior became the next edition's prior, multiplied by `shrink`. The strengths of every edition are saved in [`data/banks/`](data/banks), so the 2027 prior is rebuilt for whichever clubs the check above finds:
    - clubs that stayed keep `shrink` × last edition's strength;
    - clubs back after some years reuse their old strength, weighted by `shrink ** editions away`, completed with the newcomer value;
@@ -101,7 +102,7 @@ round,date,home_team,away_team,home_goals,away_goals
 1,2027-01-17,Cuiaba,Mixto,,
 ```
 
-Club names follow `data/banks/<state>.json` (Soccerway spelling). A new club can use any name and gets the newcomer value. Leave the scores empty: they are filled in from ESPN where available, or can be typed by hand.
+Club names follow `data/banks/<state>.json` (Soccerway spelling). A new club can use any name and gets the newcomer value. Leave the scores empty: they are filled in from ESPN or placar.com.br, or can be typed by hand.
 
 ## 💻 Run locally
 
@@ -112,7 +113,7 @@ pip install -r requirements.txt
 python estaduais.py
 ```
 
-Then open `site/index.html` through a local server (`python -m http.server -d site`). `ESTADUAIS_ONLY=mineiro,carioca` runs only some states, and `ESTADUAIS_OFFLINE=1` skips ESPN.
+Then open `site/index.html` through a local server (`python -m http.server -d site`). `ESTADUAIS_ONLY=mineiro,carioca` runs only some states, and `ESTADUAIS_OFFLINE=1` skips ESPN and placar.com.br.
 
 ## 📁 Structure
 
@@ -122,19 +123,19 @@ Then open `site/index.html` through a local server (`python -m http.server -d si
 ├── formats.py              # 2027 format of each championship
 ├── web/index.html          # the page (map + table)
 ├── requirements.txt
-├── data/states.json        # shrink, relegation places, 2027 clubs, ESPN table, backtest
+├── data/states.json        # shrink, relegation places, 2027 clubs and groups, ESPN and placar tables, backtest
 ├── data/banks/             # strengths of every edition 2020–2026, per state
 ├── data/brazil_map.json    # state outlines for the map
-├── data/fixtures/          # 2027 fixtures, when published
+├── data/fixtures/          # 2027 first-phase fixtures, with the scores found so far
 ├── data/history/           # daily CSV snapshots
 └── .github/workflows/update.yml
 ```
 
 ## ⚠️ Limitations
 
-- Formats are those of 2026, read from Soccerway, updated in December 2026 from the federations; a few were simplified (Amazonense) and first phases played in groups use opponents drawn at random until the fixture is known.
+- Formats are those of 2026, read from Soccerway, updated in December 2026 from the federations; a few were simplified (Amazonense) and where the fixture is not known (Paraibano) opponents are drawn at random.
 - Knockout results are simulated, not read: once the knockout starts, the probabilities still update with the strengths, but a tie already decided is not fixed.
-- ESPN does not cover every state championship, and its endpoint is unofficial. The tables tried are listed above; the log of each run says which ones answered. States without it update only from a fixture file with scores.
+- ESPN covers 9 state championships and its endpoint is unofficial; placar.com.br covers 24 (not the Paraibano, and the Gaúcho page still showed 2026 on 1 January 2027). The log of each run says which ones answered.
 - The probabilities are model estimates, not certainties.
 
 ## 📄 License

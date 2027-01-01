@@ -40,9 +40,9 @@ SPECS = {
                     text="12 clubes em dois grupos de 6, cada clube enfrenta os 6 do outro grupo (aqui: 6 "
                          "adversários sorteados), classificação geral; quartas em jogo único, semifinais e final "
                          "em dois jogos; o último cai."),
-    "catarinense": dict(name="Campeonato Catarinense", first=("partial", 6), ko=Q8_2 + SF_W2 + final(2),
-                        text="10 clubes em 2027 (três caíram em 2026). Regulamento de 2027 não confirmado; aqui: 6 "
-                             "jogos por clube na primeira fase, quartas, semifinais e final em dois jogos."),
+    "catarinense": dict(name="Campeonato Catarinense", first=("single", None), ko=Q8_2 + SF_W2 + final(2),
+                        text="10 clubes em turno único (tabela de 2027). Mata-mata de 2027 não confirmado; aqui: "
+                             "quartas (1º×8º, 4º×5º, 2º×7º, 3º×6º), semifinais e final em dois jogos."),
     "cearense": dict(name="Campeonato Cearense", first=("single", None), ko=S4 + final(2),
                      text="Novo em 2027: 10 clubes em turno único (9 rodadas); os 4 primeiros vão às semifinais "
                           "(1º×4º, 2º×3º), semifinais e final em dois jogos; os 2 últimos caem."),
@@ -79,14 +79,15 @@ SPECS = {
     "potiguar": dict(name="Campeonato Potiguar", first=("single", None), ko=Q6_2 + SF_BYE2 + final(2),
                      text="8 clubes em turno único; 1º e 2º direto à semifinal; quartas (3º×6º, 4º×5º), "
                           "semifinais e final em dois jogos."),
-    "rondoniense": dict(name="Campeonato Rondoniense", first=("double", None), ko=S4 + final(2),
-                        text="7 clubes em turno e returno; semifinais e final em dois jogos."),
+    "rondoniense": dict(name="Campeonato Rondoniense", first=("groups", None), ko=S4 + final(2),
+                        text="8 clubes em dois grupos de 4, turno e returno dentro do grupo; os 2 primeiros de cada "
+                             "grupo vão às semifinais (A1×B2, B1×A2); semifinais e final em dois jogos."),
     "roraimense": dict(name="Campeonato Roraimense", first=("single", None), ko=S4_1 + final(1),
-                       text="9 clubes em turno único; semifinais e final em jogo único."),
+                       text="7 clubes em turno único; semifinais e final em jogo único."),
     "sergipano": dict(name="Campeonato Sergipano", first=("single", None),
                       ko=[{"name": "quarterfinal", "legs": 1, "ties": [(2, 7), (3, 6), (4, 5)]},
                           {"name": "semifinal", "legs": 2, "ties": [(1, "W1"), ("W0", "W2")]}] + final(2),
-                      text="10 clubes em turno único; o 1º vai direto à semifinal; quartas em jogo único (2º×7º, "
+                      text="10 clubes em dois grupos de 5, cada clube enfrenta os do outro grupo em ida e volta (tabela de 2027), classificação geral; o 1º vai direto à semifinal; quartas em jogo único (2º×7º, "
                            "3º×6º, 4º×5º); semifinais (1º × vencedor de 3º×6º; vencedores de 2º×7º e 4º×5º) e "
                            "final em dois jogos."),
     "sul-matogrossense": dict(name="Campeonato Sul-Mato-Grossense", first=("single", None),

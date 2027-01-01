@@ -18,7 +18,18 @@
   "backtest_2026": {
    "history": 1.0381,
    "baseline": 1.0495
-  }
+  },
+  "placar": "campeonato-acreano",
+  "teams_2027": [
+   "ADESG",
+   "Acreano",
+   "Galvez",
+   "Humaita",
+   "Independencia",
+   "Placido de Castro",
+   "Rio Branco",
+   "Santa Cruz AC"
+  ]
  },
  "alagoano": {
   "uf": "AL",
@@ -39,7 +50,18 @@
   "backtest_2026": {
    "history": 0.9084,
    "baseline": 1.1234
-  }
+  },
+  "placar": "campeonato-alagoano",
+  "teams_2027": [
+   "ASA",
+   "CRB",
+   "CSA",
+   "Coruripe",
+   "Cruzeiro Arapiraca",
+   "Murici AL",
+   "SC Penedense",
+   "Sporting FC"
+  ]
  },
  "amapaense": {
   "uf": "AP",
@@ -59,7 +81,18 @@
   "backtest_2026": {
    "history": 1.0912,
    "baseline": 1.0996
-  }
+  },
+  "placar": "campeonato-amapaense",
+  "teams_2027": [
+   "Independente AP",
+   "Oratorio",
+   "Portuguesa AP",
+   "Rio Norte",
+   "Santos AP",
+   "Sao Jose",
+   "Trem",
+   "Ypiranga AP"
+  ]
  },
  "amazonense": {
   "uf": "AM",
@@ -80,7 +113,18 @@
   "backtest_2026": {
    "history": 0.9848,
    "baseline": 1.0355
-  }
+  },
+  "placar": "campeonato-amazonense",
+  "teams_2027": [
+   "Amazonas",
+   "Fast Clube",
+   "Itacoatiara",
+   "Manauara",
+   "Manaus",
+   "Nacional-AM",
+   "Parintins",
+   "Princesa do Solimoes"
+  ]
  },
  "baiano": {
   "uf": "BA",
@@ -105,7 +149,7 @@
   },
   "teams_2027": [
    "Bahia",
-   "Barcelona de Ilheus",
+   "Feira Forte Club",
    "Fluminense de Feira",
    "Galicia",
    "Jacuipense",
@@ -114,7 +158,8 @@
    "Porto-BA",
    "SSA",
    "Vitoria"
-  ]
+  ],
+  "placar": "campeonato-baiano"
  },
  "brasiliense": {
   "uf": "DF",
@@ -136,7 +181,20 @@
   "backtest_2026": {
    "history": 0.8935,
    "baseline": 0.9198
-  }
+  },
+  "placar": "campeonato-brasiliense",
+  "teams_2027": [
+   "Brasiliense",
+   "Canaã",
+   "Capital",
+   "Ceilandia",
+   "Gama",
+   "Paranoa",
+   "Real Brasilia",
+   "Samambaia",
+   "Sobradinho",
+   "Taguatinga"
+  ]
  },
  "capixaba": {
   "uf": "ES",
@@ -158,7 +216,20 @@
   "backtest_2026": {
    "history": 1.1159,
    "baseline": 1.1905
-  }
+  },
+  "placar": "campeonato-capixaba",
+  "teams_2027": [
+   "Desportiva Ferroviaria",
+   "Estrela do Norte",
+   "Forte",
+   "Linhares",
+   "Porto Vitoria",
+   "Real Noroeste",
+   "Rio Branco ES",
+   "Serra",
+   "Vilavelhense",
+   "Vitoria ES"
+  ]
  },
  "carioca": {
   "uf": "RJ",
@@ -183,7 +254,22 @@
   "backtest_2026": {
    "history": 1.0532,
    "baseline": 1.1447
-  }
+  },
+  "placar": "campeonato-carioca",
+  "teams_2027": [
+   "Americano",
+   "Bangu",
+   "Boavista",
+   "Botafogo RJ",
+   "Flamengo",
+   "Fluminense",
+   "Madureira",
+   "Nova Iguacu",
+   "Portuguesa RJ",
+   "Sampaio Correa FE",
+   "Vasco",
+   "Volta Redonda"
+  ]
  },
  "catarinense": {
   "uf": "SC",
@@ -216,10 +302,11 @@
    "Chapecoense-SC",
    "Concordia",
    "Criciuma",
+   "Hercilio Luz",
    "Marcilio Dias",
-   "Promovido 1",
    "Santa Catarina"
-  ]
+  ],
+  "placar": "campeonato-catarinense"
  },
  "cearense": {
   "uf": "CE",
@@ -253,7 +340,8 @@
    "Itapipoca",
    "Maracana",
    "Maranguape"
-  ]
+  ],
+  "placar": "campeonato-cearense"
  },
  "gaucho": {
   "uf": "RS",
@@ -277,7 +365,22 @@
   "backtest_2026": {
    "history": 1.0165,
    "baseline": 1.1494
-  }
+  },
+  "placar": "campeonato-gaucho",
+  "teams_2027": [
+   "Brasil de Pelotas",
+   "EC Sao Jose",
+   "Gremio",
+   "Guarany de Bage",
+   "Internacional",
+   "Juventude",
+   "Monsoon",
+   "Novo Hamburgo",
+   "Passo Fundo",
+   "SER Caxias",
+   "Sao Luiz",
+   "Ypiranga FC"
+  ]
  },
  "goiano": {
   "uf": "GO",
@@ -301,7 +404,22 @@
   "backtest_2026": {
    "history": 1.0122,
    "baseline": 1.0148
-  }
+  },
+  "placar": "campeonato-goiano",
+  "teams_2027": [
+   "Agro",
+   "Anapolina",
+   "Anapolis",
+   "Aparecidense",
+   "Atletico-GO",
+   "CRAC",
+   "Goianesia",
+   "Goias",
+   "Goiatuba",
+   "Jataiense",
+   "Rio Verde-GO",
+   "Vila Nova"
+  ]
  },
  "maranhense": {
   "uf": "MA",
@@ -325,13 +443,14 @@
   "teams_2027": [
    "Iape",
    "Imperatriz",
+   "Lago Verde",
    "Luminense",
    "Maranhao",
    "Moto Club",
-   "Promovido 1",
-   "Promovido 2",
+   "Olímpia",
    "Sampaio Correa"
-  ]
+  ],
+  "placar": "campeonato-maranhense"
  },
  "matogrossense": {
   "uf": "MT",
@@ -353,7 +472,20 @@
   "backtest_2026": {
    "history": 1.1534,
    "baseline": 1.3208
-  }
+  },
+  "placar": "campeonato-mato-grossense",
+  "teams_2027": [
+   "Cacerense",
+   "Chapada",
+   "Cuiaba",
+   "Luverdense",
+   "Mixto",
+   "Nova Mutum",
+   "Operario VG",
+   "Sinop FC",
+   "Sport Sinop",
+   "Uniao Rondonopolis"
+  ]
  },
  "mineiro": {
   "uf": "MG",
@@ -409,7 +541,8 @@
     "Minas do Sul",
     "Democrata SL"
    ]
-  }
+  },
+  "placar": "campeonato-mineiro"
  },
  "paraense": {
   "uf": "PA",
@@ -433,7 +566,22 @@
   "backtest_2026": {
    "history": 1.0574,
    "baseline": 1.2588
-  }
+  },
+  "placar": "campeonato-paraense",
+  "teams_2027": [
+   "Aguia De Maraba",
+   "Amazonia IFC",
+   "Cameta",
+   "Capitao Poco",
+   "Castanhal",
+   "Izabelense",
+   "Paysandu",
+   "Remo",
+   "Santa Rosa",
+   "Sao Raimundo PA",
+   "Tuna Luso",
+   "Urumajó"
+  ]
  },
  "paraibano": {
   "uf": "PB",
@@ -467,7 +615,8 @@
    "Serra Branca",
    "Sousa",
    "Treze"
-  ]
+  ],
+  "placar": "campeonato-paraibano"
  },
  "paranaense": {
   "uf": "PR",
@@ -505,7 +654,8 @@
    "Parana",
    "Paranavai",
    "Sao Joseense"
-  ]
+  ],
+  "placar": "campeonato-paranaense"
  },
  "pernambucano": {
   "uf": "PE",
@@ -529,16 +679,17 @@
   },
   "teams_2027": [
    "Academica Vitoria",
+   "Central SC",
    "Decisao",
+   "Ibis Sport Club",
    "Maguary",
    "Nautico",
-   "Promovido 1",
-   "Promovido 2",
-   "Promovido 3",
+   "Petrolina",
    "Retro",
    "Santa Cruz",
    "Sport Recife"
-  ]
+  ],
+  "placar": "campeonato-pernambucano"
  },
  "piauiense": {
   "uf": "PI",
@@ -558,7 +709,18 @@
   "backtest_2026": {
    "history": 1.058,
    "baseline": 1.1009
-  }
+  },
+  "placar": "campeonato-piauiense",
+  "teams_2027": [
+   "AE Altos",
+   "Atletico-PI",
+   "Flamengo PI",
+   "Fluminense-PI",
+   "Oeirense",
+   "Piaui",
+   "River-PI",
+   "TEC"
+  ]
  },
  "potiguar": {
   "uf": "RN",
@@ -578,7 +740,18 @@
   "backtest_2026": {
    "history": 0.9366,
    "baseline": 1.0282
-  }
+  },
+  "placar": "campeonato-potiguar",
+  "teams_2027": [
+   "ABC",
+   "Alecrim",
+   "America-RN",
+   "Laguna RN",
+   "Palmeira do Potengi",
+   "Potiguar de Mossoró",
+   "QFC",
+   "Santa Cruz de Natal"
+  ]
  },
  "rondoniense": {
   "uf": "RO",
@@ -597,7 +770,32 @@
   "backtest_2026": {
    "history": 0.9699,
    "baseline": 0.9032
-  }
+  },
+  "placar": "campeonato-rondoniense",
+  "groups_2027": {
+   "A": [
+    "Porto Velho",
+    "Rondoniense",
+    "Genus",
+    "Barcelona RO"
+   ],
+   "B": [
+    "Ji-Parana",
+    "Vilhena EC",
+    "Guapore",
+    "Rolim de Moura"
+   ]
+  },
+  "teams_2027": [
+   "Barcelona RO",
+   "Genus",
+   "Guapore",
+   "Ji-Parana",
+   "Porto Velho",
+   "Rolim de Moura",
+   "Rondoniense",
+   "Vilhena EC"
+  ]
  },
  "roraimense": {
   "uf": "RR",
@@ -619,7 +817,17 @@
   "backtest_2026": {
    "history": 0.7624,
    "baseline": 0.8684
-  }
+  },
+  "placar": "campeonato-roraimense",
+  "teams_2027": [
+   "Atl. Roraima",
+   "Bare",
+   "GAS",
+   "Monte Roraima",
+   "Nautico FC",
+   "Real Sao Luiz",
+   "Sao Raimundo RR"
+  ]
  },
  "sergipano": {
   "uf": "SE",
@@ -641,7 +849,20 @@
   "backtest_2026": {
    "history": 1.0083,
    "baseline": 1.067
-  }
+  },
+  "placar": "campeonato-sergipano",
+  "teams_2027": [
+   "America SE",
+   "Atletico Gloriense",
+   "CS Maruinense",
+   "Confianca",
+   "Falcon",
+   "Frei Paulistano",
+   "Guarany SE",
+   "Itabaiana",
+   "Lagarto",
+   "Sergipe"
+  ]
  },
  "sul-matogrossense": {
   "uf": "MS",
@@ -663,7 +884,20 @@
   "backtest_2026": {
    "history": 1.1183,
    "baseline": 1.1369
-  }
+  },
+  "placar": "campeonato-sul-mato-grossense",
+  "teams_2027": [
+   "Bataguassu",
+   "CR Aquidauana",
+   "Comercial MS",
+   "Corumbaense",
+   "Dourados",
+   "Ivinhema",
+   "Misto",
+   "Naviraiense",
+   "Operario MS",
+   "Pantanal"
+  ]
  },
  "tocantinense": {
   "uf": "TO",
@@ -683,6 +917,17 @@
   "backtest_2026": {
    "history": 0.9688,
    "baseline": 1.1651
-  }
+  },
+  "placar": "campeonato-tocantinense",
+  "teams_2027": [
+   "Araguaina",
+   "Batalhao",
+   "Bela Vista",
+   "Capital FC",
+   "Guarai SC",
+   "Gurupi",
+   "Tocantinopolis",
+   "Uniao Carmolandense"
+  ]
  }
 }

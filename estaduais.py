@@ -13,9 +13,11 @@ For each state:
 
 import json
 import os
+import re
 import shutil
 import unicodedata
 from datetime import datetime
+from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
 import jax
@@ -31,9 +33,10 @@ from formats import SPECS
 
 SEASON = 2027
 N_SIMS = 20_000
-MIN_TEAMS = 4
 ESPN_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
-ESPN_DATES = f"{SEASON}0101-{SEASON}0531"
+PLACAR_URL = "https://placar.com.br/tabelas/{slug}/"
+HEADERS = {"User-Agent": "Mozilla/5.0 (estaduais forecast; github.com/davescordova/estaduais)"}
+SEASON_START, SEASON_END = f"{SEASON}-01-01", f"{SEASON}-05-31"
 OFFLINE = os.environ.get("ESTADUAIS_OFFLINE") == "1"
 LOCAL_TZ = ZoneInfo("America/Sao_Paulo")
 
@@ -58,6 +61,13 @@ STATE_NAMES = {
 ALIASES = {
     "atletico mineiro": "Atletico-MG", "america mineiro": "America MG", "athletico paranaense": "Athletico-PR",
     "atletico goianiense": "Atletico-GO", "operario ferroviario": "Operario", "sport recife": "Sport Recife",
+    "itabirito": "Minas do Sul", "betim": "Betim", "parana clube": "Parana",
+    "atletico": "Acreano", "cruzeiro al": "Cruzeiro Arapiraca", "murici sport": "Murici AL", "feira": "Feira Forte Club",
+    "ceov operario": "Operario VG", "amazonia independente": "Amazonia IFC", "sport": "Sport Recife",
+    "vitoria das tabocas": "Academica Vitoria", "atletico piauiense": "Atletico-PI", "teresina": "TEC",
+    "sampaio correa rj": "Sampaio Correa FE", "atletico roraima": "Atl. Roraima", "real rr": "Real Sao Luiz",
+    "ge brasil": "Brasil de Pelotas", "uniao atletico": "Uniao Carmolandense", "atletico pb": "Atl. Cajazeirense",
+    "nacional pb": "Nacional de Patos", "santa rita pb": "Atletico Santa Rita", "betim futebol": "Betim",
 }
 
 # Club names shown on the page (data uses Soccerway spelling, without accents).
@@ -112,9 +122,10 @@ def known_clubs(bank, cfg):
 
 
 def match_club(name, clubs):
-    """ESPN club name -> club name of the bank, or None when it is a new club."""
+    """Club name of a results site -> club name of the bank, or None when it is a new club.
+    An alias counts only for the clubs of the state being read."""
     key = normalize(name)
-    if key in ALIASES:
+    if ALIASES.get(key) in clubs:
         return ALIASES[key]
     by_key = {normalize(c): c for c in clubs}
     if key in by_key:
@@ -136,17 +147,43 @@ def same_initials(a, b):
     return "".join(wa[1:]) == ib or "".join(wb[1:]) == ia
 
 
+def espn_match_days(slug):
+    """Match days of the season, from the calendar of the scoreboard without a date.
+    ESPN answers 400 to a date range, so the matches are read one day at a time."""
+    response = requests.get(ESPN_URL.format(slug=slug), timeout=30)
+    if response.status_code != 200:
+        print(f"  ESPN {slug} answered {response.status_code}")
+        return []
+    leagues = response.json().get("leagues", [])
+    calendar = leagues[0].get("calendar", []) if leagues else []
+    days = set()
+    for item in calendar:
+        start = item["startDate"] if isinstance(item, dict) else item
+        day = start[:10]
+        if SEASON_START <= day <= SEASON_END:
+            days.add(day.replace("-", ""))
+    return sorted(days)
+
+
+def espn_events(slug):
+    events = {}
+    for day in espn_match_days(slug):
+        response = requests.get(ESPN_URL.format(slug=slug), params={"dates": day}, timeout=30)
+        if response.status_code != 200:
+            print(f"  ESPN {slug} {day} answered {response.status_code}")
+            continue
+        for event in response.json().get("events", []):
+            events[event["id"]] = event
+    return list(events.values())
+
+
 def fetch_espn(slug, clubs):
     """2027 matches (played and scheduled) from the ESPN results table."""
     columns = ["date", "home_team", "away_team", "home_goals", "away_goals", "completed"]
     if slug is None or OFFLINE:
         return pd.DataFrame(columns=columns), []
-    response = requests.get(ESPN_URL.format(slug=slug), params={"dates": ESPN_DATES, "limit": 500}, timeout=30)
-    if response.status_code != 200:
-        print(f"  ESPN {slug} answered {response.status_code}")
-        return pd.DataFrame(columns=columns), []
     rows, new_names = [], []
-    for event in response.json().get("events", []):
+    for event in espn_events(slug):
         competition = event["competitions"][0]
         sides = {c["homeAway"]: c for c in competition["competitors"]}
         names = []
@@ -170,6 +207,112 @@ def fetch_espn(slug, clubs):
     return events, sorted(set(new_names))
 
 
+class PlacarPage(HTMLParser):
+    """Page title and the text pieces of every match link ("/jogo/") of a placar.com.br table."""
+
+    def __init__(self):
+        super().__init__()
+        self.title, self.matches = "", []
+        self.in_title, self.current = False, None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self.in_title = True
+        if tag == "a" and "/jogo/" in (dict(attrs).get("href") or ""):
+            self.current = []
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+        if tag == "a" and self.current is not None:
+            self.matches.append(self.current)
+            self.current = None
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+        if self.current is not None and data.strip():
+            self.current.append(data.strip())
+
+
+DATE_PIECE = re.compile(r"\d{2}/\d{2}|\d{2}:\d{2}|^·$|Horário|^(Seg|Ter|Qua|Qui|Sex|Sáb|Dom)\.?$")
+SCORE = re.compile(r"^(\d+)\s*x\s*(\d+)$")
+
+
+def placar_match(pieces):
+    """[date pieces, home, (stadium, city | score), away] -> home, away, goals or None."""
+    rest = [p for p in pieces if not DATE_PIECE.search(p)]
+    if len(rest) < 2:
+        return None
+    joined = " ".join(rest[1:-1])
+    score = SCORE.search(joined.strip())
+    return rest[0], rest[-1], (int(score.group(1)), int(score.group(2))) if score else None
+
+
+def fetch_placar(slug, clubs):
+    """2027 matches of a placar.com.br table (fallback for ESPN, and the only source for most states)."""
+    columns = ["home_team", "away_team", "home_goals", "away_goals", "completed"]
+    if slug is None or OFFLINE:
+        return pd.DataFrame(columns=columns), []
+    response = requests.get(PLACAR_URL.format(slug=slug), headers=HEADERS, timeout=30)
+    if response.status_code != 200:
+        print(f"  placar {slug} answered {response.status_code}")
+        return pd.DataFrame(columns=columns), []
+    page = PlacarPage()
+    page.feed(response.text)
+    if str(SEASON) not in page.title:
+        print(f"  placar {slug}: page is not the {SEASON} edition ({page.title.strip()[:60]})")
+        return pd.DataFrame(columns=columns), []
+    rows, new_names = [], []
+    for pieces in page.matches:
+        match = placar_match(pieces)
+        if match is None:
+            continue
+        names = []
+        for side in match[:2]:
+            club = match_club(side, clubs)
+            if club is None:
+                club = side
+                new_names.append(side)
+            names.append(club)
+        goals = match[2]
+        rows.append({"home_team": names[0], "away_team": names[1],
+                     "home_goals": goals[0] if goals else np.nan, "away_goals": goals[1] if goals else np.nan,
+                     "completed": goals is not None})
+    results = pd.DataFrame(rows, columns=columns).drop_duplicates(["home_team", "away_team"]).reset_index(drop=True)
+    print(f"  placar {slug}: {len(results)} matches, {int(results['completed'].sum())} played")
+    return results, sorted(set(new_names))
+
+
+def fill_scores(fixture, results):
+    """Copy played scores into the fixture. A pair found the other way round (a match
+    added without date, home unknown) takes the real home side, unless the fixture
+    has that match too (clubs that meet twice). Returns how many were filled."""
+    if not len(results):
+        return 0
+    pairs = set(zip(fixture["home_team"], fixture["away_team"]))
+    filled = 0
+    for _, res in results[results["completed"]].iterrows():
+        home, away = res["home_team"], res["away_team"]
+        same = (fixture["home_team"] == home) & (fixture["away_team"] == away)
+        other = (fixture["home_team"] == away) & (fixture["away_team"] == home)
+        if same.any():
+            rows = same
+        elif other.any() and (home, away) not in pairs:
+            rows = other
+            fixture.loc[rows, ["home_team", "away_team"]] = [home, away]
+        else:
+            continue
+        if fixture.loc[rows, "home_goals"].isna().all():
+            fixture.loc[rows, ["home_goals", "away_goals"]] = [res["home_goals"], res["away_goals"]]
+            filled += 1
+    return filled
+
+
+def save_fixture(state, fixture):
+    fixture.to_csv(os.path.join(FIXTURE_DIR, f"{state}_{SEASON}.csv"), index=False)
+
+
 def load_fixture(state):
     path = os.path.join(FIXTURE_DIR, f"{state}_{SEASON}.csv")
     if not os.path.exists(path):
@@ -184,13 +327,17 @@ def first_phase_size(n_teams, kind, k):
         return n_teams * (n_teams - 1)
     if kind == "cross":
         return (n_teams // 2) ** 2
+    if kind == "groups":
+        return 2 * (n_teams // 2) * (n_teams // 2 - 1)
     return n_teams * k // 2
 
 
 def resolve_season(state, cfg, spec, bank):
-    """Clubs, fixture and played matches of 2027, checked against the results table."""
+    """Clubs, fixture and played matches of 2027. The fixture (data/fixtures) fixes the
+    clubs; scores come from ESPN and, as fallback, placar.com.br, and are written back."""
     clubs = known_clubs(bank, cfg)
-    events, new_names = fetch_espn(cfg["espn"], clubs)
+    events, new_espn = fetch_espn(cfg["espn"], clubs)
+    results, new_placar = fetch_placar(cfg.get("placar"), clubs)
     fixture = load_fixture(state)
     kind, k = spec["first"]
     if "teams_2027" in cfg:
@@ -198,21 +345,20 @@ def resolve_season(state, cfg, spec, bank):
     else:
         default = sorted(cfg["stayed_2027"] + [f"Promovido {i + 1}" for i in range(cfg["n_promoted"])])
         default_source = "clubes de 2026 menos os rebaixados, mais os promovidos"
+    n_first = first_phase_size(len(default), kind, k)
 
     if fixture is not None:
         teams, source = L.season_teams(fixture), "tabela em data/fixtures"
-        if len(events):
-            done = events[events["completed"]].drop_duplicates(["home_team", "away_team"])
-            scores = done.set_index(["home_team", "away_team"])[["home_goals", "away_goals"]]
-            for i, row in fixture.iterrows():
-                key = (row["home_team"], row["away_team"])
-                if pd.isna(row["home_goals"]) and key in scores.index:
-                    fixture.loc[i, ["home_goals", "away_goals"]] = scores.loc[key].to_numpy()
-    elif len(events) and len(set(events["home_team"]) | set(events["away_team"])) >= MIN_TEAMS:
-        n_first = first_phase_size(len(set(events["home_team"]) | set(events["away_team"])), kind, k)
-        first = events.iloc[:n_first]
-        teams, source = sorted(set(first["home_team"]) | set(first["away_team"])), "tabela de resultados da ESPN"
-        fixture = first.reset_index(drop=True) if len(events) >= n_first else None
+        filled = fill_scores(fixture, events) + fill_scores(fixture, results)
+        if filled:
+            save_fixture(state, fixture)
+            print(f"  {filled} new scores written to data/fixtures")
+    elif len(events) >= n_first and len(set(events["home_team"]) | set(events["away_team"])) == len(default):
+        fixture = events.iloc[:n_first].reset_index(drop=True)
+        teams, source = L.season_teams(fixture), "tabela de resultados da ESPN"
+    elif len(results) >= n_first and len(set(results["home_team"]) | set(results["away_team"])) == len(default):
+        fixture = results.iloc[:n_first].reset_index(drop=True)
+        teams, source = L.season_teams(fixture), "tabela do placar.com.br"
     else:
         teams, source = default, default_source
 
@@ -220,13 +366,20 @@ def resolve_season(state, cfg, spec, bank):
         entered = [t for t in teams if t not in default]
         left = [t for t in default if t not in teams and not t.startswith("Promovido")]
         print(f"  clubs from the {source}: in {entered or '-'}, out {left or '-'}")
-    if new_names:
-        print(f"  not recognized (new club, or add to ALIASES): {new_names}")
+    unknown = sorted(set(new_espn + new_placar) - set(teams))
+    if unknown:
+        print(f"  not recognized (new club, or add to ALIASES): {unknown}")
 
     if fixture is not None:
         played = fixture.dropna(subset=["home_goals", "away_goals"])
     else:
-        played = events[events["completed"]] if len(events) else events
+        played = pd.concat([events[events["completed"]] if len(events) else events,
+                            results[results["completed"]] if len(results) else results])
+        played = played.drop_duplicates(["home_team", "away_team"])
+        known = played["home_team"].isin(teams) & played["away_team"].isin(teams)
+        if (~known).any():
+            print(f"  {int((~known).sum())} matches left out: club not in the 2027 list")
+        played = played[known]
     played = played.rename(columns={"home_goals": "home_score", "away_goals": "away_score"})
     return teams, source, fixture, played
 
@@ -265,10 +418,15 @@ def simulate(spec, cfg, teams, fixture, draws):
     team_to_idx = {t: i for i, t in enumerate(teams)}
     sim = L.Sim(draws, N_SIMS)
     all_idx = np.arange(len(teams))
-    if kind == "cross":
+    if kind in ("cross", "groups"):
         group_a, group_b = groups_of(cfg, teams)
     if fixture is None and kind == "cross":
         home, away = cross_schedule(sim, group_a, group_b)
+        gh, ga = sim.goals(home, away)
+    elif fixture is None and kind == "groups":
+        ha, aa = sim.schedule(group_a, "double")
+        hb, ab = sim.schedule(group_b, "double")
+        home, away = np.concatenate([ha, hb], axis=1), np.concatenate([aa, ab], axis=1)
         gh, ga = sim.goals(home, away)
     elif fixture is None:
         home, away = sim.schedule(all_idx, kind, k)
@@ -282,7 +440,7 @@ def simulate(spec, cfg, teams, fixture, draws):
         gh = np.where(real_h >= 0, real_h, gh)
         ga = np.where(real_a >= 0, real_a, ga)
     tab = sim.table(home, away, gh, ga)
-    order = cross_order(sim, tab, group_a, group_b) if kind == "cross" else sim.rank(tab, all_idx)
+    order = cross_order(sim, tab, group_a, group_b) if kind in ("cross", "groups") else sim.rank(tab, all_idx)
     reached, champion, _ = sim.bracket(order, spec["ko"])
     seeds = sorted({s for r in spec["ko"] for t in r["ties"] for s in t if isinstance(s, int)})
     probs = {
