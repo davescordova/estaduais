@@ -1,0 +1,252 @@
+state,team,expected_points,knockout,semifinal,final,champion,relegation
+acreano,Santa Cruz AC,10.5,58.35,58.35,31.06,15.49,8.03
+acreano,Galvez,10.4,56.66,56.66,29.24,14.47,8.2
+acreano,Humaitá,10.4,56.49,56.49,28.68,14.32,7.93
+acreano,Rio Branco,10.0,53.29,53.29,26.19,12.94,9.55
+acreano,Independência,9.6,48.55,48.55,22.78,11.29,11.04
+acreano,Acreano,9.0,43.6,43.6,21.62,11.06,17.6
+acreano,ADESG,9.0,42.83,42.83,21.18,10.73,17.84
+acreano,Placido de Castro,8.6,40.23,40.23,19.27,9.69,19.8
+alagoano,CRB,13.6,88.66,88.66,58.43,34.7,0.6
+alagoano,ASA,13.2,84.91,84.91,54.06,30.11,1.0
+alagoano,CSA,12.0,77.02,77.02,41.85,20.19,1.7
+alagoano,Murici AL,9.4,49.34,49.34,17.55,6.42,7.0
+alagoano,SC Penedense,8.1,34.84,34.84,11.34,3.74,12.6
+alagoano,Coruripe,7.4,27.86,27.86,7.7,2.35,18.1
+alagoano,Sporting FC,6.1,18.56,18.56,4.83,1.38,31.79
+alagoano,Cruzeiro Arapiraca,6.4,18.82,18.82,4.23,1.11,27.21
+amapaense,Trem,12.8,77.65,77.65,47.62,26.44,5.45
+amapaense,Santos AP,12.3,73.53,73.53,41.03,21.29,7.24
+amapaense,Independente AP,12.0,71.45,71.45,39.23,20.2,7.9
+amapaense,Oratório,11.7,68.8,68.8,36.19,18.14,9.23
+amapaense,São José-AP,8.7,38.43,38.43,12.84,5.07,27.48
+amapaense,Ypiranga AP,8.3,34.51,34.51,11.89,4.62,30.65
+amapaense,Portuguesa AP,6.2,18.65,18.65,5.95,2.31,54.22
+amapaense,Rio Norte,5.9,16.99,16.99,5.24,1.93,57.83
+amazonense,Nacional-AM,12.5,78.22,78.22,47.16,27.68,1.96
+amazonense,Manaus,11.2,65.95,65.95,35.0,17.99,3.78
+amazonense,Amazonas,10.9,63.24,63.24,32.51,16.16,4.01
+amazonense,Manauara,10.5,60.0,60.0,28.93,13.9,5.05
+amazonense,Parintins,9.2,45.86,45.86,20.39,8.78,9.09
+amazonense,Fast Clube,8.7,40.62,40.62,18.75,8.6,13.2
+amazonense,Princesa do Solimões,8.1,35.19,35.19,14.16,5.81,16.01
+amazonense,Itacoatiara,5.1,10.93,10.93,3.09,1.08,46.9
+baiano,Bahia,19.6,91.66,91.66,67.03,43.58,0.53
+baiano,Vitória,17.4,81.49,81.49,51.26,27.32,1.54
+baiano,Jacuipense,14.1,55.07,55.07,24.52,9.54,6.97
+baiano,Jequié,12.2,38.07,38.07,14.16,4.89,14.62
+baiano,Juazeirense,11.6,32.19,32.19,10.62,3.5,17.24
+baiano,Fluminense de Feira,10.2,24.27,24.27,8.53,3.21,30.6
+baiano,Porto-BA,10.9,27.02,27.02,8.64,2.94,22.0
+baiano,SSA,9.6,19.91,19.91,6.67,2.3,34.73
+baiano,Feira Forte Club,10.1,20.02,20.02,6.05,2.03,26.92
+baiano,Galícia,8.3,10.29,10.29,2.52,0.71,44.85
+brasiliense,Capital,17.1,76.12,76.12,46.78,26.52,1.47
+brasiliense,Gama,16.2,68.5,68.5,40.25,21.34,2.37
+brasiliense,Brasiliense,15.4,62.09,62.09,32.35,15.83,3.37
+brasiliense,Samambaia,14.9,58.06,58.06,27.87,13.43,4.32
+brasiliense,Ceilândia,14.7,56.18,56.18,26.52,12.6,5.34
+brasiliense,Sobradinho,12.4,33.83,33.83,13.49,5.63,11.21
+brasiliense,Real Brasília,10.4,19.1,19.1,5.79,2.17,22.99
+brasiliense,Taguatinga,8.3,11.48,11.48,3.35,1.28,43.55
+brasiliense,Paranoá,8.6,10.87,10.87,2.73,0.89,37.92
+brasiliense,Canaã,5.8,3.75,3.75,0.89,0.31,67.47
+capixaba,Vitória-ES,14.3,90.72,54.7,31.64,18.02,9.28
+capixaba,Rio Branco ES,13.3,87.89,48.12,25.61,13.46,12.11
+capixaba,Porto Vitória,13.6,88.34,48.47,25.8,13.42,11.66
+capixaba,Desportiva Ferroviária,12.8,85.27,44.6,22.77,11.31,14.73
+capixaba,Serra,12.7,84.5,43.28,21.21,10.57,15.5
+capixaba,Real Noroeste,12.2,81.36,39.34,18.66,8.79,18.63
+capixaba,Vilavelhense,11.6,78.11,34.92,16.0,7.04,21.89
+capixaba,Forte,11.3,75.89,33.3,14.57,6.35,24.12
+capixaba,Estrela do Norte,10.1,63.93,27.1,12.04,5.66,36.07
+capixaba,Linhares,10.0,63.98,26.16,11.7,5.37,36.02
+carioca,Flamengo,10.2,84.45,52.19,32.05,19.81,2.48
+carioca,Fluminense,8.9,74.72,41.05,22.71,12.35,4.49
+carioca,Vasco,9.0,75.42,40.44,21.22,10.85,4.96
+carioca,Botafogo,8.4,69.72,35.68,18.45,9.04,6.35
+carioca,Volta Redonda,8.5,69.92,34.33,16.57,7.54,6.95
+carioca,Nova Iguaçu,8.2,66.59,32.35,15.05,7.03,7.98
+carioca,Portuguesa RJ,7.9,64.81,31.13,15.0,6.94,8.45
+carioca,Sampaio Corrêa-RJ,8.0,64.36,29.73,13.34,6.09,9.39
+carioca,Americano,6.9,52.01,24.03,11.29,5.42,16.79
+carioca,Bangu,7.8,63.21,28.34,12.35,5.31,9.49
+carioca,Boavista,7.4,58.77,26.55,11.63,5.12,10.49
+carioca,Madureira,7.2,56.04,24.2,10.32,4.47,12.21
+catarinense,Chapecoense,13.2,85.15,45.27,23.62,12.53,14.85
+catarinense,Barra FC,13.1,85.11,44.84,23.34,11.95,14.89
+catarinense,Criciúma,13.0,84.96,44.05,22.61,11.54,15.04
+catarinense,Avaí,12.9,84.15,43.65,21.68,10.93,15.86
+catarinense,Marcílio Dias,12.2,79.9,40.14,20.48,10.12,20.1
+catarinense,Camboriú,12.6,82.36,40.65,20.14,9.95,17.64
+catarinense,Santa Catarina,12.1,79.27,39.84,19.97,9.81,20.72
+catarinense,Brusque,12.2,79.9,39.33,19.05,9.23,20.11
+catarinense,Hercilio Luz,10.5,65.4,29.24,14.35,7.0,34.61
+catarinense,Concórdia,11.2,73.8,32.98,14.74,6.93,26.2
+cearense,Ceará,20.8,95.91,95.91,77.21,51.95,0.1
+cearense,Fortaleza,18.4,87.83,87.83,61.12,31.04,0.53
+cearense,Ferroviário,14.0,54.49,54.49,18.84,5.75,5.33
+cearense,Iguatu,13.4,47.97,47.97,15.78,4.83,6.72
+cearense,Floresta EC,12.2,36.16,36.16,9.96,2.71,10.71
+cearense,Maracanã,11.7,31.84,31.84,8.21,1.86,13.96
+cearense,Icasa-CE,8.7,12.91,12.91,2.92,0.71,36.93
+cearense,Horizonte,9.5,15.94,15.94,3.16,0.64,28.71
+cearense,Maranguape,8.5,11.32,11.32,1.88,0.34,37.17
+cearense,Itapipoca,6.4,5.63,5.63,0.92,0.17,59.86
+gaucho,Internacional,12.8,97.64,77.15,55.73,35.77,0.5
+gaucho,Grêmio,11.7,94.8,72.23,50.01,31.24,1.39
+gaucho,Juventude,11.1,91.66,61.23,33.88,16.35,2.48
+gaucho,Caxias,7.9,68.88,29.79,11.21,3.59,12.98
+gaucho,Novo Hamburgo,8.0,67.97,28.04,9.5,2.68,13.94
+gaucho,Ypiranga FC,8.2,70.7,27.79,8.87,2.44,12.9
+gaucho,São José-RS,7.1,59.24,22.78,7.56,2.1,19.07
+gaucho,Brasil de Pelotas,7.1,57.33,20.69,6.75,1.85,22.75
+gaucho,Sao Luiz,7.2,60.55,20.46,5.92,1.45,19.11
+gaucho,Passo Fundo,5.8,42.58,13.91,3.95,1.12,34.45
+gaucho,Guarany de Bagé,5.9,43.98,12.62,3.4,0.73,30.19
+gaucho,Monsoon,6.0,44.69,13.31,3.23,0.7,30.24
+goiano,Goiás,12.9,82.4,50.89,30.42,17.59,6.69
+goiano,Vila Nova,12.2,77.81,44.7,24.9,13.46,9.12
+goiano,Atlético-GO,12.1,76.96,43.38,23.64,12.48,9.74
+goiano,Jataiense,11.3,69.97,34.88,16.78,8.33,13.86
+goiano,Agro,10.9,66.93,32.7,15.88,7.79,15.79
+goiano,Anapolina,11.0,66.94,32.21,15.35,7.3,16.05
+goiano,Anápolis,10.9,67.01,32.63,15.28,7.27,15.7
+goiano,CRAC,10.7,64.98,29.9,13.46,6.2,16.75
+goiano,Aparecidense,10.6,64.75,29.5,13.45,5.85,17.12
+goiano,Goianesia,9.5,52.72,22.82,10.32,4.79,28.42
+goiano,Goiatuba,10.0,58.74,25.0,10.86,4.57,21.24
+goiano,Rio Verde-GO,9.3,50.8,21.37,9.68,4.37,29.54
+maranhense,Sampaio Corrêa,13.0,82.25,82.25,51.73,31.04,0.99
+maranhense,Maranhão,12.1,74.2,74.2,41.93,22.39,1.7
+maranhense,Moto Club,11.0,64.5,64.5,32.66,15.6,2.71
+maranhense,Iape,11.1,65.38,65.38,32.03,15.4,2.7
+maranhense,Imperatriz,10.3,55.92,55.92,24.54,10.21,3.96
+maranhense,Luminense,8.1,31.83,31.83,10.38,3.25,11.95
+maranhense,Lago Verde,5.4,13.16,13.16,3.4,1.12,38.88
+maranhense,Olímpia,5.4,12.77,12.77,3.31,0.98,37.1
+matogrossense,Mixto,14.8,81.54,63.13,37.45,21.65,6.71
+matogrossense,Cuiabá,14.0,76.42,56.52,31.11,16.66,8.76
+matogrossense,Operário VG,13.1,68.95,46.93,23.2,11.54,13.13
+matogrossense,Luverdense,12.9,66.75,45.23,22.65,11.23,13.95
+matogrossense,União Rondonópolis,12.4,62.9,42.11,20.6,10.21,16.5
+matogrossense,Sport Sinop,11.4,54.33,32.92,14.61,6.38,22.07
+matogrossense,Chapada,11.2,52.58,31.71,14.21,6.25,24.85
+matogrossense,Sinop FC,10.3,43.38,25.68,11.88,5.63,33.44
+matogrossense,Nova Mutum,11.0,51.09,30.89,13.11,5.51,26.35
+matogrossense,Cacerense,10.1,42.04,24.88,11.2,4.92,34.25
+mineiro,Atlético-MG,11.8,94.33,71.7,49.58,32.78,1.7
+mineiro,Cruzeiro,10.9,92.49,62.98,38.37,21.0,2.37
+mineiro,América-MG,10.8,92.39,62.12,37.38,20.71,2.26
+mineiro,Tombense,8.8,74.58,37.2,16.56,6.69,10.42
+mineiro,North Esporte Clube,8.3,69.17,30.96,11.99,4.2,13.61
+mineiro,Betim,7.9,64.16,27.13,10.19,3.51,15.56
+mineiro,URT,7.2,61.93,23.09,8.12,2.67,16.9
+mineiro,Uberlândia,7.1,60.8,21.63,7.38,2.27,17.62
+mineiro,Pouso Alegre,7.5,58.4,22.18,7.41,2.2,20.59
+mineiro,Villa Nova-MG,6.1,39.36,12.97,4.19,1.43,38.12
+mineiro,Democrata-SL,5.7,40.79,12.57,4.2,1.38,35.43
+mineiro,Minas do Sul,6.4,51.6,15.46,4.64,1.17,25.42
+paraense,Paysandu,11.7,94.55,68.03,45.29,30.54,1.49
+paraense,Remo,11.2,91.91,64.61,41.55,26.54,2.56
+paraense,Águia de Marabá,9.0,77.55,40.09,18.78,7.9,9.09
+paraense,Cametá,8.4,72.2,35.66,16.58,6.9,11.54
+paraense,Castanhal,8.6,74.97,36.36,16.24,6.6,10.01
+paraense,Tuna Luso,8.4,70.42,32.61,14.12,5.2,13.34
+paraense,Capitão Poço,8.0,67.52,30.94,13.15,5.15,13.76
+paraense,Urumajó,6.8,52.52,20.29,8.01,2.97,27.31
+paraense,Izabelense,6.7,51.95,20.71,8.38,2.9,26.44
+paraense,São Raimundo-PA,7.0,55.86,19.96,6.9,2.17,22.69
+paraense,Santa Rosa,6.3,46.83,16.79,6.19,1.85,28.27
+paraense,Amazônia Independente,6.0,43.73,13.94,4.8,1.26,33.51
+paraibano,Botafogo-PB,16.1,68.86,68.86,41.32,23.14,3.22
+paraibano,Sousa,15.7,65.97,65.97,38.98,21.68,3.64
+paraibano,Campinense,14.6,56.39,56.39,28.83,14.29,6.31
+paraibano,Treze,14.4,54.43,54.43,28.15,13.98,7.06
+paraibano,Serra Branca,14.0,50.9,50.9,24.52,11.67,8.19
+paraibano,Nacional de Patos,12.7,39.8,39.8,16.46,7.22,13.1
+paraibano,EC de Patos,10.9,25.04,25.04,9.04,3.42,22.61
+paraibano,Atlético-PB,9.9,17.11,17.11,5.67,2.1,30.05
+paraibano,Cruzeiro-PB,7.7,10.66,10.66,3.55,1.27,53.24
+paraibano,Atlético Santa Rita,7.7,10.84,10.84,3.48,1.21,52.57
+paranaense,Athletico-PR,11.5,93.38,63.71,39.8,23.37,1.73
+paranaense,Londrina,11.3,91.73,61.21,36.65,20.32,2.4
+paranaense,Maringá,10.8,89.16,54.45,29.07,15.06,3.59
+paranaense,Coritiba,9.4,83.29,49.19,27.05,14.19,4.87
+paranaense,Operário-PR,8.9,77.13,42.37,21.25,10.34,7.41
+paranaense,Cianorte,8.9,77.17,33.55,12.85,5.1,8.4
+paranaense,Cascavel,7.2,59.74,23.69,9.41,3.74,15.98
+paranaense,São Joseense,8.3,71.02,27.27,9.9,3.49,11.58
+paranaense,Azuriz,6.7,53.37,19.13,6.82,2.37,19.84
+paranaense,Parana,6.0,43.41,10.62,2.87,0.89,32.31
+paranaense,Paranavaí,4.7,29.0,7.46,2.25,0.61,48.0
+paranaense,Foz do Iguaçu,5.0,31.6,7.33,2.09,0.52,43.88
+pernambucano,Náutico,15.7,83.25,65.7,38.5,21.89,1.94
+pernambucano,Sport Recife,15.6,82.33,64.83,38.15,20.82,2.19
+pernambucano,Santa Cruz,13.9,72.36,50.92,25.74,12.57,3.92
+pernambucano,Retro,13.8,72.48,49.55,24.23,11.95,3.67
+pernambucano,Maguary,12.8,63.84,41.21,19.6,9.21,6.3
+pernambucano,Central SC,10.5,44.92,26.86,12.2,5.82,18.1
+pernambucano,Decisão,11.6,53.91,30.26,12.32,4.92,9.43
+pernambucano,Ibis Sport Club,10.0,40.94,23.21,9.96,4.52,20.69
+pernambucano,Acadêmica Vitória,10.8,46.59,25.68,9.99,4.21,12.87
+pernambucano,Petrolina,9.8,39.36,21.77,9.3,4.08,20.91
+piauiense,Atlético-PI,10.6,60.86,60.86,32.98,17.66,16.27
+piauiense,Piauí,10.0,54.7,54.7,28.46,14.77,20.32
+piauiense,Oeirense,10.2,57.42,57.42,28.73,14.13,18.62
+piauiense,AE Altos,9.8,52.14,52.14,26.25,12.94,21.82
+piauiense,Fluminense-PI,9.9,53.19,53.19,25.91,12.2,21.32
+piauiense,TEC,9.2,46.01,46.01,21.73,10.73,27.04
+piauiense,River-PI,8.3,38.14,38.14,18.34,8.83,37.05
+piauiense,Flamengo PI,8.3,37.55,37.55,17.59,8.73,37.55
+potiguar,América-RN,15.2,99.22,94.08,71.18,43.98,0.78
+potiguar,ABC,14.9,98.95,92.5,66.81,37.99,1.05
+potiguar,Potiguar de Mossoró,10.5,88.51,58.18,20.49,6.73,11.49
+potiguar,QFC,10.6,89.22,59.92,20.2,6.28,10.78
+potiguar,Laguna RN,8.5,76.09,38.12,9.53,2.27,23.91
+potiguar,Santa Cruz de Natal,7.8,68.69,30.84,6.55,1.49,31.31
+potiguar,Palmeira do Potengi,5.4,40.2,13.73,2.82,0.71,59.8
+potiguar,Alecrim,5.3,39.13,12.62,2.43,0.55,60.87
+rondoniense,Ji-Paraná,11.9,85.76,85.76,55.3,32.36,2.08
+rondoniense,Porto Velho,11.5,82.88,82.88,47.5,26.92,5.22
+rondoniense,Guaporé,10.9,78.06,78.06,44.32,21.99,3.93
+rondoniense,Rondoniense,8.2,51.23,51.23,19.14,7.5,21.2
+rondoniense,Rolim de Moura,6.8,28.12,28.12,10.96,4.08,24.82
+rondoniense,Barcelona RO,6.7,34.74,34.74,11.19,3.52,35.37
+rondoniense,Genus,6.5,31.14,31.14,9.54,3.07,38.21
+rondoniense,Vilhena EC,3.6,8.06,8.06,2.04,0.56,69.17
+roraimense,São Raimundo-RR,11.5,86.59,86.59,51.15,28.48,1.3
+roraimense,GAS,11.0,83.8,83.8,47.48,25.25,1.54
+roraimense,Baré,10.1,75.9,75.9,38.22,18.66,2.85
+roraimense,Monte Roraima,10.0,75.19,75.19,37.03,17.89,3.1
+roraimense,Real Sao Luiz,7.4,45.14,45.14,17.59,7.25,13.05
+roraimense,Náutico-RR,5.4,24.04,24.04,6.59,2.04,24.14
+roraimense,Atl. Roraima,3.5,9.35,9.35,1.94,0.45,54.01
+sergipano,Confiança,17.8,93.19,66.83,40.33,23.66,2.8
+sergipano,Itabaiana,17.5,93.22,65.62,38.96,22.2,2.86
+sergipano,Lagarto,16.9,90.23,61.41,33.69,17.44,4.38
+sergipano,Sergipe,16.5,90.16,58.63,32.4,16.61,4.58
+sergipano,América-SE,14.5,79.74,43.02,19.38,8.23,9.95
+sergipano,Falcon,12.8,67.81,31.27,11.43,4.21,18.46
+sergipano,Atlético Gloriense,12.5,63.68,28.02,9.86,3.36,22.26
+sergipano,Guarany SE,11.4,56.86,22.45,7.32,2.34,26.72
+sergipano,Frei Paulistano,9.5,40.23,15.47,4.79,1.44,45.18
+sergipano,CS Maruinense,7.5,24.88,7.29,1.84,0.51,62.8
+sul-matogrossense,Operário-MS,17.0,90.69,77.69,51.77,33.15,2.54
+sul-matogrossense,Dourados,14.1,73.48,53.17,28.12,14.31,9.51
+sul-matogrossense,Ivinhema,14.0,73.9,52.44,26.55,12.57,9.52
+sul-matogrossense,Corumbaense,13.4,69.57,45.55,21.71,9.88,11.3
+sul-matogrossense,Naviraiense,12.8,63.95,40.49,17.69,7.46,13.9
+sul-matogrossense,Pantanal,12.3,60.18,37.33,16.71,7.25,17.09
+sul-matogrossense,Bataguassu,12.3,59.76,35.88,14.92,6.12,17.59
+sul-matogrossense,CR Aquidauana,10.9,47.6,26.14,10.09,4.11,25.79
+sul-matogrossense,Comercial MS,9.8,38.55,21.24,8.85,3.93,36.24
+sul-matogrossense,Misto,7.5,22.31,10.06,3.6,1.22,56.52
+tocantinense,Tocantinópolis,13.6,85.36,85.36,58.06,37.41,3.2
+tocantinense,União Carmolandense,11.6,69.25,69.25,37.32,18.37,9.06
+tocantinense,Gurupi,10.6,60.26,60.26,28.56,12.7,12.72
+tocantinense,Capital FC,10.8,61.84,61.84,28.85,12.61,12.12
+tocantinense,Araguaína,10.5,58.07,58.07,27.65,12.3,14.09
+tocantinense,Bela Vista,7.7,29.83,29.83,9.09,3.08,36.78
+tocantinense,Batalhao,6.9,24.46,24.46,8.04,2.92,46.48
+tocantinense,Guarai SC,5.3,10.93,10.93,2.43,0.61,65.56
